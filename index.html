@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skilldex — Courses in code, design and data</title>
+
+    <!-- Fonts: Manrope for headings, prices and numbers; Instrument Sans for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Script goes in the head with defer, so it runs after the HTML is parsed -->
+    <script src="studey.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ============ UTILITY BAR ============ -->
+    <div class="utility">
+        <div class="container utility__inner">
+            <p class="utility__note"><strong>New</strong> 42 courses added this week &middot; Free previews every Friday
+            </p>
+            <nav class="utility__links" aria-label="Secondary">
+                <a href="#">For teams</a>
+                <a href="#">Become an instructor</a>
+                <a href="#">Help</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="top">
+        <div class="container nav__inner">
+            <a class="logo" href="#">
+                <span class="logo__mark">ک</span>
+                <span class="logo__name">كـــيـــان</span>
+            </a>
+
+            <form class="search" role="search" onsubmit="return false">
+                <label class="search__select">
+                    <span class="sr-only">Search in category.....</span>
+                    <select>
+                        <option>All categories</option>
+                        <option>Development</option>
+                        <option>Design</option>
+                        <option>Data</option>
+                        <option>Marketing</option>
+                        <option>Business</option>
+                        <option>Photography</option>
+                        <option>Music</option>
+                    </select>
+                </label>
+                <label class="search__field">
+                    <span class="sr-only">Search courses</span>
+                    <input type="search" placeholder="Search 1,284 courses, instructors, topics">
+                </label>
+                <button class="search__btn" type="submit" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M20 20l-3.5-3.5" />
+                    </svg>
+                </button>
+            </form>
+
+            <nav class="nav__links" aria-label="Account">
+                <a href="#">My learning</a>
+                <button class="nav__cart" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+                    Cart<span class="cart__count" aria-live="polite" aria-atomic="true">0</span>
+                </button>
+                <div class="profile-menu">
+                    <button class="profile-menu__trigger" id="profile-menu-trigger" type="button"
+                        aria-haspopup="menu" aria-expanded="false" aria-controls="profile-dropdown">
+                        <span class="avatar avatar--nav" aria-hidden="true">KA</span>
+                        <span class="sr-only">Open student menu</span>
+                    </button>
+                    <div class="profile-dropdown" id="profile-dropdown" role="menu" aria-labelledby="profile-menu-trigger"
+                        hidden>
+                        <div class="profile-dropdown__student" role="presentation">
+                            <span class="avatar avatar--nav">KA</span>
+                            <div>
+                                <strong>Kayan Ahmed</strong>
+                                <span>Student</span>
+                            </div>
+                        </div>
+                        <div class="profile-dropdown__courses" role="presentation">
+                            <div class="profile-dropdown__label">
+                                <span>My courses</span>
+                                <strong>3</strong>
+                            </div>
+                            <a href="index.html#catalog" role="menuitem">
+                                JavaScript: Zero to Deployed
+                                <span>65% complete</span>
+                            </a>
+                            <a href="index.html#catalog" role="menuitem">
+                                CSS Grid &amp; Flexbox
+                                <span>42% complete</span>
+                            </a>
+                            <a href="index.html#catalog" role="menuitem">
+                                React &amp; Next.js
+                                <span>18% complete</span>
+                            </a>
+                        </div>
+                        <div class="profile-dropdown__actions">
+                            <a href="help-centre.html" role="menuitem">
+                                <span aria-hidden="true">?</span>
+                                Help center
+                            </a>
+                            <button type="button" id="profile-signout" role="menuitem">
+                                <span aria-hidden="true">&#8594;</span>
+                                Sign out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ CATEGORY BAR ============ -->
+    <!-- <nav class="catbar" aria-label="Course categories">
+        <div class="container catbar__inner">
+            <ul class="catbar__list">
+                <li><a class="catbar__link is-active" href="#" style="--c:#4338CA"><span
+                            class="dot"></span>Development</a></li>
+                <li><a class="catbar__link" href="#" style="--c:#6D28D9"><span class="dot"></span>Design</a></li>
+                <li><a class="catbar__link" href="#" style="--c:#0E7C66"><span class="dot"></span>Data</a></li>
+                <li><a class="catbar__link" href="#" style="--c:#B3123F"><span class="dot"></span>Marketing</a></li>
+                <li><a class="catbar__link" href="#" style="--c:#A15C07"><span class="dot"></span>Business</a></li>
+                <li><a class="catbar__link" href="#" style="--c:#2A3442"><span class="dot"></span>Photography</a></li>
+                <li><a class="catbar__link" href="#" style="--c:#0F766E"><span class="dot"></span>Music</a></li>
+            </ul>
+            <a class="catbar__all" href="#">All categories <span aria-hidden="true">&#9662;</span></a>
+        </div>
+    </nav> -->
+
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="pagehead">
+        <div class="container">
+            <div class="pagehead__top">
+                <div class="pagehead__text">
+                    <nav class="crumbs" aria-label="Breadcrumb">
+                        <a href="#"></a><span></span><a href="#"></a><span></span><span
+                            class="crumbs__here"></span>
+                    </nav>
+                    <h1 class="pagehead__title">Development courses</h1>
+                    <p class="pagehead__meta">
+                        <strong>1,284</strong> courses
+                        <span class="pagehead__sep">&middot;</span>
+                        <span class="pill-new">38 new this week</span>
+                        <span class="pagehead__sep">&middot;</span>
+                        <span>Updated daily</span>
+                    </p>
+                </div>
+                <div class="pagehead__tools">
+                    <label class="sort">
+                        <span class="sort__label">Sort</span>
+                        <select class="sort__select">
+                            <option>Most popular</option>
+                            <option>Highest rated</option>
+                            <option>Newest</option>
+                            <option>Price: low to high</option>
+                            <option>Price: high to low</option>
+                        </select>
+                    </label>
+                    <div class="viewtoggle" role="group" aria-label="View">
+                        <button class="viewtoggle__btn is-active" type="button" aria-label="Grid view">
+                            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                                <rect x="1" y="1" width="6" height="6" rx="1.5" />
+                                <rect x="9" y="1" width="6" height="6" rx="1.5" />
+                                <rect x="1" y="9" width="6" height="6" rx="1.5" />
+                                <rect x="9" y="9" width="6" height="6" rx="1.5" />
+                            </svg>
+                        </button>
+                        <button class="viewtoggle__btn" type="button" aria-label="List view">
+                            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                                <rect x="1" y="2" width="14" height="2.4" rx="1.2" />
+                                <rect x="1" y="6.8" width="14" height="2.4" rx="1.2" />
+                                <rect x="1" y="11.6" width="14" height="2.4" rx="1.2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CATALOGUE ============ -->
+    <main class="container catalog" id="catalog">
+
+        <!-- ---------- Filter sidebar ---------- -->
+        <aside class="filters" id="filters">
+            <!-- On narrow screens this checkbox opens and closes the panel (no JavaScript needed) -->
+            <input class="filters__check" id="filters-toggle" type="checkbox">
+
+            <div class="filters__head">
+                <label class="filters__title" for="filters-toggle">Filters<span class="filters__chev"
+                        aria-hidden="true">&#9662;</span></label>
+                <button class="filters__clear" id="clear-all" type="button">Clear all</button>
+            </div>
+
+            <div class="filters__body">
+
+                <section class="fgroup" data-filter-group="category">
+                    <h3 class="fgroup__title">Category<span class="fgroup__chev" aria-hidden="true"></span></h3>
+
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="all" checked>
+                        <span class="frow__name">All categories</span>
+                        <span class="frow__count" data-facet-count>9</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="development">
+                        <span class="dot" style="--c:#4338CA"></span>
+                        <span class="frow__name">Development</span>
+                        <span class="frow__count" data-facet-count>3</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="design">
+                        <span class="dot" style="--c:#6D28D9"></span>
+                        <span class="frow__name">Design</span>
+                        <span class="frow__count" data-facet-count>2</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="data">
+                        <span class="dot" style="--c:#0E7C66"></span>
+                        <span class="frow__name">Data</span>
+                        <span class="frow__count" data-facet-count>2</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="marketing">
+                        <span class="dot" style="--c:#B3123F"></span>
+                        <span class="frow__name">Marketing</span>
+                        <span class="frow__count" data-facet-count>1</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="business">
+                        <span class="dot" style="--c:#A15C07"></span>
+                        <span class="frow__name">Business</span>
+                        <span class="frow__count" data-facet-count>1</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="photography">
+                        <span class="dot" style="--c:#2A3442"></span>
+                        <span class="frow__name">Photography</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="category" value="music">
+                        <span class="dot" style="--c:#0F766E"></span>
+                        <span class="frow__name">Music</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                </section>
+
+                <section class="fgroup" data-filter-group="level">
+                    <h3 class="fgroup__title">Level<span class="fgroup__chev" aria-hidden="true"></span></h3>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="level" value="beginner">
+                        <span class="frow__name">Beginner</span>
+                        <span class="frow__count" data-facet-count>5</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="level" value="intermediate">
+                        <span class="frow__name">Intermediate</span>
+                        <span class="frow__count" data-facet-count>3</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="level" value="advanced">
+                        <span class="frow__name">Advanced</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                </section>
+
+                <section class="fgroup" data-filter-group="duration">
+                    <h3 class="fgroup__title">Duration<span class="fgroup__chev" aria-hidden="true"></span></h3>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="duration" value="short">
+                        <span class="frow__name">0&ndash;4 hours</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="duration" value="medium">
+                        <span class="frow__name">4&ndash;12 hours</span>
+                        <span class="frow__count" data-facet-count>3</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="duration" value="long">
+                        <span class="frow__name">12 hours +</span>
+                        <span class="frow__count" data-facet-count>6</span>
+                    </label>
+                </section>
+
+                <section class="fgroup" data-filter-group="rating">
+                    <h3 class="fgroup__title">Rating<span class="fgroup__chev" aria-hidden="true"></span></h3>
+                    <label class="frow frow--rating">
+                        <input class="frow__radio" type="radio" name="rating" value="4.5">
+                        <span class="stars stars--sm" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                        <span class="frow__name">4.5 &amp; up</span>
+                        <span class="frow__count" data-facet-count>9</span>
+                    </label>
+                    <label class="frow frow--rating">
+                        <input class="frow__radio" type="radio" name="rating" value="4.0">
+                        <span class="stars stars--sm" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<span
+                                class="stars__off">&#9733;</span></span>
+                        <span class="frow__name">4.0 &amp; up</span>
+                        <span class="frow__count" data-facet-count>9</span>
+                    </label>
+                </section>
+
+                <section class="fgroup" data-filter-group="price">
+                    <h3 class="fgroup__title">Price<span class="fgroup__chev" aria-hidden="true"></span></h3>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="price" value="free">
+                        <span class="frow__name">Free</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="price" value="paid">
+                        <span class="frow__name">Paid</span>
+                        <span class="frow__count" data-facet-count>9</span>
+                    </label>
+                </section>
+
+                <section class="fgroup" data-filter-group="language">
+                    <h3 class="fgroup__title">Language<span class="fgroup__chev" aria-hidden="true"></span></h3>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="language" value="english">
+                        <span class="frow__name">English</span>
+                        <span class="frow__count" data-facet-count>9</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="language" value="arabic">
+                        <span class="frow__name">Arabic</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                </section>
+
+                <section class="fgroup" data-filter-group="format">
+                    <h3 class="fgroup__title">Format<span class="fgroup__chev" aria-hidden="true"></span></h3>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="format" value="video">
+                        <span class="frow__name">Video</span>
+                        <span class="frow__count" data-facet-count>9</span>
+                    </label>
+                    <label class="frow">
+                        <input class="frow__box" type="checkbox" name="format" value="written">
+                        <span class="frow__name">Written</span>
+                        <span class="frow__count" data-facet-count>0</span>
+                    </label>
+                </section>
+
+                <button class="filters__submit" type="button">Show <span id="filter-total" aria-live="polite" aria-atomic="true">9</span> results</button>
+            </div><!-- /.filters__body -->
+        </aside>
+
+        <!-- ---------- Results ---------- -->
+        <section class="results">
+            <div class="results__bar">
+                <p class="results__count">Showing <strong>1&ndash;9</strong> of <strong>1,284</strong> courses</p>
+                <!-- The category chips are rebuilt by filter.js; the duration chip stays put -->
+                <div class="chips" id="chips"></div>
+            </div>
+
+            <div class="grid" id="course-grid">
+                <article class="card" data-category="development" data-level="intermediate" data-hours="42" data-rating="4.9" data-price="paid" data-language="english" data-format="video" style="--c:#4338CA;--c2:#5D53E8">
+                    <div class="card__thumb">
+                        <span class="card__best">Bestseller</span>
+                        <span class="card__glyph">JS</span>
+                        <span class="card__level">Intermediate</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Development</p>
+                        <h3 class="card__title"><a href="index(Development).html">The Complete JavaScript Course: Zero to Deployed</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">YF</span>Yara Fahmy</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.9</span>
+                            <span class="card__count">(12,480)</span>
+                            <span class="card__hours">42h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$39.99</span><span
+                                    class="price__was">$199.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="development" data-level="beginner" data-hours="14" data-rating="4.8" data-price="paid" data-language="english" data-format="video" style="--c:#4338CA;--c2:#5D53E8">
+                    <div class="card__thumb">
+                        <span class="card__glyph">CSS</span>
+                        <span class="card__level">Beginner</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Development</p>
+                        <h3 class="card__title"><a href="index(Development).html">CSS Grid &amp; Flexbox: Layout That Never Breaks</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">OS</span>Omar Sabry</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.8</span>
+                            <span class="card__count">(6,204)</span>
+                            <span class="card__hours">14h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$24.99</span><span
+                                    class="price__was">$129.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="development" data-level="intermediate" data-hours="38" data-rating="4.8" data-price="paid" data-language="english" data-format="video" style="--c:#4338CA;--c2:#5D53E8">
+                    <div class="card__thumb">
+                        <span class="card__best">Bestseller</span>
+                        <span class="card__glyph">RE</span>
+                        <span class="card__level">Intermediate</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Development</p>
+                        <h3 class="card__title"><a href="index(Development).html">React &amp; Next.js: Build a Production App</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">NE</span>Nour El-Sayed</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.8</span>
+                            <span class="card__count">(9,118)</span>
+                            <span class="card__hours">38h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$44.99</span><span
+                                    class="price__was">$219.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="design" data-level="beginner" data-hours="21" data-rating="4.7" data-price="paid" data-language="english" data-format="video" style="--c:#6D28D9;--c2:#8B4BE8">
+                    <div class="card__thumb">
+                        <span class="card__glyph">UI</span>
+                        <span class="card__level">Beginner</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Design</p>
+                        <h3 class="card__title"><a href="#">UI Design Foundations: Type, Colour, Hierarchy</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">HM</span>Hana Mostafa</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.7</span>
+                            <span class="card__count">(4,842)</span>
+                            <span class="card__hours">21h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$34.99</span><span
+                                    class="price__was">$169.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="design" data-level="beginner" data-hours="8" data-rating="4.6" data-price="paid" data-language="english" data-format="video" style="--c:#6D28D9;--c2:#8B4BE8">
+                    <div class="card__thumb">
+                        <span class="card__glyph">FG</span>
+                        <span class="card__level">Beginner</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Design</p>
+                        <h3 class="card__title"><a href="#">Figma for Designers: Read Any Design File</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">SR</span>Salma Ragab</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.6</span>
+                            <span class="card__count">(3,960)</span>
+                            <span class="card__hours">8h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$19.99</span><span
+                                    class="price__was">$99.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="data" data-level="intermediate" data-hours="17" data-rating="4.7" data-price="paid" data-language="english" data-format="video" style="--c:#0E7C66;--c2:#129C82">
+                    <div class="card__thumb">
+                        <span class="card__glyph">SQL</span>
+                        <span class="card__level">Intermediate</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Data</p>
+                        <h3 class="card__title"><a href="#">SQL &amp; Data Modelling for Analysts</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">MF</span>Maram Fawad</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.7</span>
+                            <span class="card__count">(2,415)</span>
+                            <span class="card__hours">17h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$29.99</span><span
+                                    class="price__was">$149.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="data" data-level="beginner" data-hours="26" data-rating="4.8" data-price="paid" data-language="english" data-format="video" style="--c:#0E7C66;--c2:#129C82">
+                    <div class="card__thumb">
+                        <span class="card__glyph">PY</span>
+                        <span class="card__level">Beginner</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Data</p>
+                        <h3 class="card__title"><a href="#">Python for Real Data Work, Not Toy Examples</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">TA</span>Tarek Adel</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.8</span>
+                            <span class="card__count">(5,302)</span>
+                            <span class="card__hours">26h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$32.99</span><span
+                                    class="price__was">$164.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="marketing" data-level="beginner" data-hours="9" data-rating="4.5" data-price="paid" data-language="english" data-format="video" style="--c:#B3123F;--c2:#D62355">
+                    <div class="card__thumb">
+                        <span class="card__glyph">SEO</span>
+                        <span class="card__level">Beginner</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Marketing</p>
+                        <h3 class="card__title"><a href="#">SEO &amp; Content That Actually Ranks</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">RH</span>Rana Hatem</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.5</span>
+                            <span class="card__count">(1,208)</span>
+                            <span class="card__hours">9h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$22.99</span><span
+                                    class="price__was">$114.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="business" data-level="all" data-hours="6" data-rating="4.9" data-price="paid" data-language="english" data-format="video" style="--c:#A15C07;--c2:#C98212">
+                    <div class="card__thumb">
+                        <span class="card__glyph">$</span>
+                        <span class="card__level">All levels</span>
+                    </div>
+                    <div class="card__body">
+                        <p class="card__cat">Business</p>
+                        <h3 class="card__title"><a href="#">Freelance Business for Designers and Devs</a></h3>
+                        <p class="card__inst"><span class="avatar avatar--tiny">DM</span>Dina Mansour</p>
+                        <p class="card__meta">
+                            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                            <span class="card__rating">4.9</span>
+                            <span class="card__count">(740)</span>
+                            <span class="card__hours">6h</span>
+                        </p>
+                        <div class="card__foot">
+                            <p class="price"><span class="price__now">$27.99</span><span
+                                    class="price__was">$139.99</span></p>
+                            <button class="btn-cart" type="button">Add to cart</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p class="grid__empty" id="grid-empty" hidden>No courses match that combination yet. <button class="linkbtn"
+                    id="empty-reset" type="button">Reset the filters</button></p>
+
+            <!-- Pagination -->
+            <nav class="pager" aria-label="Pagination">
+                <a class="pager__nav" href="#" aria-label="Previous page">&lsaquo;</a>
+                <a class="pager__page is-active" href="#" aria-current="page">1</a>
+                <a class="pager__page" href="#">2</a>
+                <a class="pager__page" href="#">3</a>
+                <a class="pager__page" href="#">4</a>
+                <span class="pager__dots">&hellip;</span>
+                <a class="pager__page" href="#">43</a>
+                <a class="pager__nav" href="#">Next <span aria-hidden="true">&rarr;</span></a>
+            </nav>
+        </section>
+    </main>
+
+    <!-- ============ POPULAR TRACKS ============ -->
+    <section class="tracks" id="tracks">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">Popular tracks</h2>
+                <a class="section-link" href="#">All 18 tracks <span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="tracks__grid">
+                <article class="track">
+                    <span class="track__badge">Career track</span>
+                    <h3 class="track__title">Front-end Career Track</h3>
+                    <p class="track__desc">Twelve courses from your first HTML file to a deployed portfolio with two
+                        real projects.</p>
+                    <div class="track__foot">
+                        <p class="track__meta"><strong>12 courses</strong> &middot; 86h</p>
+                        <a class="track__link" href="#">Start free <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <article class="track">
+                    <span class="track__badge">Career track</span>
+                    <h3 class="track__title">Product Design Foundations</h3>
+                    <p class="track__desc">Nine courses covering research, interface systems, type, and handoff to
+                        engineering.</p>
+                    <div class="track__foot">
+                        <p class="track__meta"><strong>9 courses</strong> &middot; 54h</p>
+                        <a class="track__link" href="#">Start free <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <article class="track">
+                    <span class="track__badge">Career track</span>
+                    <h3 class="track__title">Data Analyst Path</h3>
+                    <p class="track__desc">Eleven courses on SQL, spreadsheets, Python and the charts people actually
+                        read.</p>
+                    <div class="track__foot">
+                        <p class="track__meta"><strong>11 courses</strong> &middot; 62h</p>
+                        <a class="track__link" href="#">Start free <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+        <div class="container stats__grid">
+            <div class="stat">
+                <p class="stat__num">12,400</p>
+                <p class="stat__label">Students enrolled this year</p>
+            </div>
+            <div class="stat">
+                <p class="stat__num">4.8 / 5</p>
+                <p class="stat__label">Average course rating</p>
+            </div>
+            <div class="stat">
+                <p class="stat__num">620h</p>
+                <p class="stat__label">Of video, updated quarterly</p>
+            </div>
+            <div class="stat">
+                <p class="stat__num">30 days</p>
+                <p class="stat__label">Refund, no questions asked</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="reviews">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">What students say</h2>
+                <a class="section-link" href="#">Read 38,204 reviews <span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="reviews__grid">
+                <article class="review">
+                    <div class="review__head">
+                        <span class="avatar avatar--review">DM</span>
+                        <div>
+                            <p class="review__name">Dina Mansour</p>
+                            <p class="review__track">Front-end Career Track</p>
+                        </div>
+                    </div>
+                    <p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <p class="review__quote">I finished the layout course on a phone hotspot. Six weeks later I rebuilt
+                        my whole portfolio and got two interviews.</p>
+                    <p class="review__foot">On CSS Grid &amp; Flexbox</p>
+                </article>
+
+                <article class="review">
+                    <div class="review__head">
+                        <span class="avatar avatar--review">HK</span>
+                        <div>
+                            <p class="review__name">Hassan Kamel</p>
+                            <p class="review__track">Freelance Developer</p>
+                        </div>
+                    </div>
+                    <p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <p class="review__quote">The projects are not toy apps. I shipped the second one to a client and
+                        charged for it the same month.</p>
+                    <p class="review__foot">On React &amp; Next.js</p>
+                </article>
+
+                <article class="review">
+                    <div class="review__head">
+                        <span class="avatar avatar--review">MF</span>
+                        <div>
+                            <p class="review__name">Mona Farid</p>
+                            <p class="review__track">Data Analyst Path</p>
+                        </div>
+                    </div>
+                    <p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                    <p class="review__quote">Clear, dense, no fluff. The SQL course alone replaced three tutorials I had
+                        abandoned halfway.</p>
+                    <p class="review__foot">On SQL &amp; Data Modelling</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta__box">
+                <div class="cta__text">
+                    <h2 class="cta__title">One library. Every course. $19 a month.</h2>
+                    <p class="cta__sub">Cancel whenever. Keep every certificate you have earned, and download the notes
+                        for any course you finished.</p>
+                </div>
+                <div class="cta__actions">
+                    <a class="btn btn--solid" href="#">Start the 7-day trial</a>
+                    <a class="btn btn--ghost" href="#">Buy a single course</a>
+                    <p class="cta__note">No card needed for the trial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a class="logo" href="index.html#top">
+                        <span class="logo__mark">ک</span>
+                        <span class="logo__names">كــــــيــــان</span>
+                    </a>
+                    <p class="footer__blurb">A catalogue of practical courses in code, design and data. All courses,
+                        instructors and figures on this page are placeholder content.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Browse">
+                    <h3 class="footer__title">Browse</h3>
+                    <a href="index.html#catalog">All courses</a>
+                    <a href="index.html#tracks">Tracks</a>
+                    <a href="index.html?price=free#catalog">Free courses</a>
+                    <a href="new-releases.html">New releases</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Categories">
+                    <h3 class="footer__title">Categories</h3>
+                    <a href="index.html?category=development#catalog">Development</a>
+                    <a href="index.html?category=design#catalog">Design</a>
+                    <a href="index.html?category=data#catalog">Data</a>
+                    <a href="index.html?category=marketing#catalog">Marketing</a>
+                    <a href="index.html?category=business#catalog">Business</a>
+                    <a href="index.html?category=photography#catalog">Photography</a>
+                    <a href="index.html?category=music#catalog">Music</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Teach">
+                    <h3 class="footer__title">Teach</h3>
+                    <a href="become-instructor.html">Become an instructor</a>
+                    <a href="instructor-payouts.html">Instructor payouts</a>
+                    <a href="course-standards.html">Course standards</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Support">
+                    <h3 class="footer__title">Support</h3>
+                    <a href="help-centre.html">Help centre</a>
+                    <a href="refunds.html">Refunds</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="teams.html">For teams</a>
+                </nav>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 Skilldex. Placeholder project.</p>
+                <ul class="footer__meta">
+                    <li><span class="footer__setting" aria-label="Current language">English</span></li>
+                    <li><span class="footer__setting" aria-label="Current currency">USD</span></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-dialog__head">
+            <h2 id="cart-title">Your cart (<span id="cart-dialog-count">0</span>)</h2>
+            <button class="cart-dialog__close" type="button" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-dialog__items" id="cart-items"></div>
+        <p class="cart-dialog__empty" id="cart-empty">Your cart is empty.</p>
+        <div class="cart-dialog__foot">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0.00</strong>
+        </div>
+        <button class="cart-checkout" id="cart-checkout" type="button" disabled>
+            Confirm purchase &amp; pay
+        </button>
+        <p class="cart-checkout__notice" id="checkout-notice" role="status" aria-live="polite" hidden></p>
+    </dialog>
+
+</body>
+
+</html>
